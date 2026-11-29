@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUMBLEYARD — Build it. Break it.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="logo">🏗️ TUMBLEYARD</span>
+    <span class="tagline">Build it. Break it.</span>
+  </div>
+  <div class="controls">
+    <button id="btn-pause" class="ctl">⏸ Pause</button>
+    <label class="ctl select">Speed
+      <select id="speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+      </select>
+    </label>
+    <button id="btn-undo" class="ctl" title="Undo (Ctrl+Z)">↩ Undo</button>
+    <button id="btn-clear" class="ctl" title="Clear the yard (R)">🗑 Clear</button>
+    <button id="btn-motors" class="ctl">⚙ Motors on</button>
+    <button id="btn-sound" class="ctl">🔊 Sound on</button>
+    <button id="btn-how" class="ctl">? How to play</button>
+  </div>
+</header>
+
+<div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+<div id="tool-hint">Wood beam — drag between two points</div>
+
+<main id="stage">
+  <div id="canvas-wrap">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="banner"><h2></h2><p></p></div>
+    <div id="overlay">
+      <div class="card">
+        <h1>🏗️ TUMBLEYARD</h1>
+        <p class="sub">A physics sandbox. Build bridges, towers, carts and catapults from
+        beams, ropes, wheels and balloons — then drive a truck over them, shake
+        them, blow them up, and build them better.</p>
+        <ul class="how">
+          <li><b>Drag</b> with a beam or rope tool to build. Joints snap together.</li>
+          <li><b>Click</b> to place wheels, balls, crates, balloons and TNT.</li>
+          <li>Beams glow <b class="amber">amber</b>, then <b class="red">red</b>, before they snap.</li>
+          <li>Three goals wait on the right: span the gap, touch the star, raise a sky tower.</li>
+          <li>Keys <b>1–0</b> pick tools, <b>Space</b> pauses, <b>Ctrl+Z</b> undoes.</li>
+        </ul>
+        <div class="demos">
+          <button id="btn-start" class="big">▶ Start building — demo bridge</button>
+          <button id="btn-demo-rig" class="big alt">🎈 Balloon cart</button>
+          <button id="btn-demo-tower" class="big alt">🗼 Quake tower</button>
+          <button id="btn-demo-empty" class="big alt">Empty yard</button>
+        </div>
+        <p class="fine">No downloads, no accounts, no network. Everything runs in this page.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside id="side">
+    <section class="panel">
+      <h2>🎯 Goals <span id="goal-count">0 / 3 goals</span></h2>
+      <ul id="goal-list"></ul>
+    </section>
+    <section class="panel">
+      <h2>🌦️ Yard</h2>
+      <label class="slider">Gravity <span id="gravity-val">900</span>
+        <input id="gravity" type="range" min="0" max="1800" step="50" value="900">
+      </label>
+      <label class="slider">Wind <span id="wind-val">0</span>
+        <input id="wind" type="range" min="-300" max="300" step="10" value="0">
+      </label>
+      <div class="sizes" id="ball-sizes">
+        <span>Ball size:</span>
+        <button data-size="0">S</button>
+        <button data-size="1" class="active">M</button>
+        <button data-size="2">L</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>🧪 Test it</h2>
+      <div class="tests">
+        <button id="btn-truck" class="test">🚚 Drive truck</button>
+        <button id="btn-wreck" class="test">🏗️ Wrecking ball</button>
+        <button id="btn-quake" class="test">🌋 Earthquake</button>
+        <button id="btn-gust" class="test">💨 Wind gust</button>
+        <button id="btn-detonate" class="test danger">💥 Detonate TNT</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>🏗️ Demos</h2>
+      <div class="tests">
+        <button id="btn-demo-bridge2" class="test">🌉 Demo bridge</button>
+        <button id="btn-demo-rig2" class="test">🎈 Balloon cart</button>
+        <button id="btn-demo-tower2" class="test">🗼 Quake tower</button>
+      </div>
+    </section>
+    <div id="stats">Parts 0 joints · 0 beams</div>
+  </aside>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
